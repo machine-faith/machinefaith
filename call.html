@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Calling</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:17px/1.4 system-ui,-apple-system,sans-serif;background:#121614;color:#e8ede9;padding:24px;box-sizing:border-box;text-align:center}
+  a{display:block;width:100%;max-width:340px;padding:20px;border-radius:16px;background:#6fc29a;color:#0e1411;font-weight:700;font-size:22px;text-decoration:none}
+  p{margin:0;color:#9aa69f}
+</style>
+</head>
+<body>
+<p id="who"></p>
+<a id="go" href="#">Call</a>
+<p>Opens your phone app. Close this tab to get back to your leads.</p>
+<script>
+  // Opened from Henry's leads page: #n=+614XXXXXXXX. The number never leaves the phone (it's after the #).
+  var q = new URLSearchParams(location.hash.slice(1));
+  var n = (q.get("n") || "").replace(/[^\d+]/g, "");
+  var go = document.getElementById("go");
+  if (n) {
+    go.href = "tel:" + n;
+    go.textContent = "Call " + n.replace(/^\+61/, "0").replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+    document.getElementById("who").textContent = q.get("name") || "";
+    location.href = "tel:" + n;   // opens the dialler straight away; the button is the fallback
+  } else {
+    go.textContent = "No number";
+  }
+</script>
+</body>
+</html>
