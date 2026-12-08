@@ -24,7 +24,7 @@ export default async function handler(req, res) {
 
     // 1. Send instant Telegram notification to Henry
     const tgText =
-      `🔥 NEW INBOUND TRADIE LEAD (Exciting Websites)\n` +
+      `🔥 NEW INBOUND TRADIE LEAD (Henry's Websites)\n` +
       `Business: ${business || 'N/A'}\n` +
       `Name: ${first || 'N/A'}\n` +
       `Phone: ${phone || 'N/A'}\n` +
