@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-AU" data-mood="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Neighbourhoods Cafe and Restaurant, 512 King St Newtown (preview)</title>
+<meta name="description" content="Specialty coffee, matcha and fusion brunch by day. Thai dinner Thursday to Saturday nights. 512 King St, Newtown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Two moods, one place. Day: cream room, red shopfront frame. Night: the red takes over the room. */
+:root{
+  --cream:#F7F0DE; --black:#000; --red:#D3211C; --matcha:#6F9136; --oxblood:#3B0A0A; --lime:#D9E36B;
+  --bg:var(--cream); --ink:var(--black); --soft:#EDE3C9; --line:rgba(0,0,0,.18); --accent:var(--red); --pop:var(--matcha); --onaccent:#fff;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html[data-mood="night"]{
+  --bg:var(--oxblood); --ink:var(--cream); --soft:#4D1110; --line:rgba(247,240,222,.22); --accent:var(--cream); --pop:var(--lime); --onaccent:var(--oxblood);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;transition:background-color .5s ease,color .5s ease}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,6.4vw,54px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.lede{font-size:19px;max-width:34em}
+
+.preview{background:var(--black);color:var(--cream);font-size:13.5px;text-align:center;padding:8px 14px}
+.preview a{color:var(--cream)}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);transition:background-color .5s ease}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.mark{font-stretch:125%;font-weight:900;font-size:clamp(15px,4.4vw,24px);letter-spacing:.02em;text-decoration:none}
+.mood{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.mood button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:7px 13px;cursor:pointer}
+.mood button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Hero: the red framed shopfront */
+.hero{padding-block:26px 44px}
+.frame{border:12px solid var(--red);background:var(--soft);position:relative;aspect-ratio:4/3;overflow:hidden}
+html[data-mood="night"] .frame{border-color:var(--cream)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .n{display:none}
+html[data-mood="night"] .frame .d{display:none}
+html[data-mood="night"] .frame .n{display:block}
+.hero h1{font-stretch:88%;font-weight:900;font-size:clamp(34px,9.8vw,104px);letter-spacing:-.025em;margin:0 0 20px}
+.facts{display:grid;gap:2px;margin:22px 0;border-top:2px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{font-weight:700}
+.facts span:last-child{text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:800;font-stretch:112%;text-decoration:none;padding:14px 22px;border:2px solid var(--ink);border-radius:999px}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+@media(min-width:860px){
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:end}
+  .frame{aspect-ratio:5/4}
+  .hero h1{margin-bottom:30px}
+}
+
+section{padding:54px 0;border-top:2px solid var(--ink)}
+.head{display:grid;gap:12px;margin-bottom:26px}
+
+/* Day and night split */
+.split{display:grid;gap:14px}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+.side{font:inherit;text-align:left;cursor:pointer;border:0;padding:0;display:flex;flex-direction:column;color:inherit}
+.side .pic{aspect-ratio:5/4;overflow:hidden}
+.side .pic img{width:100%;height:100%;object-fit:cover}
+.side .txt{padding:20px;flex:1;display:grid;gap:8px;align-content:start}
+.side.day{background:var(--cream);color:var(--black)}
+.side.day .pic{background:#E4D8B8}
+.side.night{background:var(--oxblood);color:var(--cream)}
+.side.night .pic{background:#5A1513}
+html[data-mood="day"] .side.night,html[data-mood="night"] .side.day{outline:2px solid var(--ink);outline-offset:-2px}
+html[data-mood="day"] .side.day{outline:4px solid var(--red);outline-offset:-4px}
+html[data-mood="night"] .side.night{outline:4px solid var(--lime);outline-offset:-4px}
+.side small{font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Signatures */
+.sig{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sig li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sig li:first-child{border-top:1px solid var(--line)}
+.sig b{font-stretch:118%;font-weight:800;font-size:clamp(21px,4.8vw,30px);line-height:1.1;letter-spacing:-.01em}
+.sig i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.sig span{grid-column:1/-1;font-size:15.5px;opacity:.8}
+.sig .night-only{color:var(--pop)}
+html[data-mood="day"] .sig .when-n,html[data-mood="night"] .sig .when-d{opacity:.55}
+html[data-mood="night"] .sig{display:flex;flex-direction:column}
+html[data-mood="night"] .sig .when-n{order:-1}
+
+/* Menu */
+.menus{display:grid;gap:40px}
+@media(min-width:860px){.menus{grid-template-columns:1fr 1fr;gap:44px 56px}}
+html[data-mood="night"] .menus .thai{order:-1}
+.menu h3{padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.menu li i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.menu .plain li{display:block}
+.note{font-size:14.5px;opacity:.75;margin-top:12px}
+.tag{display:inline-block;font-size:13.5px;font-weight:800;background:var(--pop);color:var(--bg);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+html[data-mood="day"] .tag{color:#fff}
+
+/* Why locals rate it */
+.rate{display:grid;gap:26px}
+@media(min-width:860px){.rate{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}}
+.score{font-stretch:125%;font-weight:900;font-size:clamp(88px,22vw,170px);line-height:.85;letter-spacing:-.04em;color:var(--accent)}
+html[data-mood="day"] .score{color:var(--red)}
+.themes{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.themes li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+@media(max-width:520px){.themes{columns:1}}
+
+/* Instagram and photos */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:22px}
+@media(min-width:760px){.shots{grid-template-columns:repeat(4,1fr)}}
+.shots div{aspect-ratio:1;overflow:hidden;background:var(--soft)}
+.shots img{width:100%;height:100%;object-fit:cover}
+
+/* Visit */
+.visit{display:grid;gap:30px}
+@media(min-width:860px){.visit{grid-template-columns:1fr 1fr;gap:56px}}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:800}
+.hours tr.today td:first-child::after{content:" (today)";font-weight:600}
+.big{font-stretch:118%;font-weight:800;font-size:clamp(26px,5.6vw,40px);line-height:1.1;letter-spacing:-.01em;text-decoration:none;display:block}
+
+footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,header{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="preview">Preview built for Neighbourhoods by <a href="https://henrys-websites.vercel.app">Henry's Websites</a>. Not live yet. Hours and prices still to be confirmed with the owner.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Neighbourhoods, back to top">NEIGHBOURHOODS</a>
+    <div class="mood" role="group" aria-label="Switch between the day and night menus">
+      <button type="button" data-set="day" aria-pressed="true">By day</button>
+      <button type="button" data-set="night" aria-pressed="false">By night</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+  <h1>We're your new neighbourhoods.</h1>
+  <div class="hero-grid">
+    <div class="frame">
+      <img class="d" alt="The red framed Neighbourhoods shopfront on King Street, with tables on the footpath" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4hiEHtHflf2frEvCPJqoMdgvZ6mg6vEfiOwrAIYLPbEWDA9YvIRGa5H-pjFc27VkQE8zesyWdKN-49U5uKeUY2sNL6a4FTAj8axGDv0jx8PfIM1hbdRqowCYIRt0HMYMNXbjjl9vizCPYz=w1600-h1600-k-no" onerror="this.remove()">
+      <img class="n" alt="A Thai dinner spread to share at Neighbourhoods" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4RuxpsYkpdZK0wk_XMEVq5oLZgQr-hgHrG2ntnuAl14qkkQu6UJKlwZK1CdIUQxNK30fYIGil-EuYE4CF0pwlKHQmB_8v7FhQvErZ43688QhbwyWKq-WNDkx0Np3M_uNA9LHC7I4S6_UkC=w1600-h1600-k-no" onerror="this.remove()">
+    </div>
+    <div>
+      <p class="lede" id="heroLine" style="margin-top:20px">Newtown's new neighbour. Specialty coffee, matcha and fusion brunch by day. Thai dinner Thursday to Saturday nights.</p>
+      <div class="facts">
+        <div><span>Today</span><span id="todayHours">6am to 3pm</span></div>
+        <div><span>Find us</span><span>512 King St, Newtown</span></div>
+        <div><span>Google</span><span>4.9 stars from 64 reviews</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=Neighbourhoods+Cafe+512+King+St+Newtown+NSW+2042" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" href="tel:+61404858826">Call 0404 858 826</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>One place, two moods.</h2>
+      <p class="lede">Tap a side to see the room and the menu change.</p>
+    </div>
+    <div class="split">
+      <button type="button" class="side day" data-set="day">
+        <div class="pic"><img alt="Colourful brunch plates on a timber table, seen from above" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5I3mQM32DL1VCleoZGf1NYGQkd_sVX0MERnbj--vdjlO7agcN8lK_BaOP43ugPPDRrthS-rCMxyUrgeDmkWxx4T3qwJQQUOwc3ZXIpw3cwuE69DQgVxrB5cEBTriHQEfbL2wmOib-CoYOQ=w1600-h1600-k-no" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Brunch and coffee by day</h3>
+          <p>Specialty coffee, iced matcha, bagels and Asian inspired brunch. Big tables, wifi, and a seat on the footpath if you want to watch King Street go by.</p>
+          <small>See the day menu</small>
+        </div>
+      </button>
+      <button type="button" class="side night" data-set="night">
+        <div class="pic"><img alt="Thai dishes laid out to share" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4RuxpsYkpdZK0wk_XMEVq5oLZgQr-hgHrG2ntnuAl14qkkQu6UJKlwZK1CdIUQxNK30fYIGil-EuYE4CF0pwlKHQmB_8v7FhQvErZ43688QhbwyWKq-WNDkx0Np3M_uNA9LHC7I4S6_UkC=w1600-h1600-k-no" onerror="this.remove()"></div>
+        <div class="txt">
+          <h3>Thai nights, Thursday to Saturday</h3>
+          <p>From about 3:30pm the kitchen turns Thai. Curries, noodles, stir fries and a mixed entree made for sharing.</p>
+          <small>See the Thai menu</small>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="signatures">
+  <div class="wrap">
+    <div class="head"><h2>Start with these.</h2></div>
+    <ul class="sig">
+      <li class="when-d"><b>Chilli scrambled eggs</b><i>$23.50</i></li>
+      <li class="when-d"><b>Umami miso butter mushroom on toast</b><i>$24.50</i></li>
+      <li class="when-d"><b>Asian salmon bowl</b><i>$26.50</i></li>
+      <li class="when-d"><b>Iced matcha</b><i></i><span>Or have it hot, as a matcha latte.</span></li>
+      <li class="when-n"><b>Thai mixed entree</b><i class="night-only">Thai nights</i><span>Chicken satay, spring rolls, curry puffs and money bags.</span></li>
+      <li class="when-n"><b>Mango with sticky rice</b><i class="night-only">Thai nights</i></li>
+    </ul>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head"><h2>The menu.</h2></div>
+    <div class="menus">
+      <div class="menu">
+        <h3>Daytime</h3>
+        <ul>
+          <li>Sourdough or bagel toast<i>$6</i></li>
+          <li>Egg on toast<i>$11</i></li>
+          <li>Avo on toast<i>$15</i></li>
+          <li>Umami miso butter mushroom on toast<i>$24.50</i></li>
+          <li>Veggie roll<i>$14.50</i></li>
+          <li>Double Bea roll<i>$15.50</i></li>
+          <li>Chilli scrambled eggs<i>$23.50</i></li>
+          <li>Chicken Caesar wrap with small chips<i>$16.50</i></li>
+          <li>Eggs Benedict<i>$21</i></li>
+          <li>Asian salmon bowl<i>$26.50</i></li>
+          <li>Pumpkin salad<i>$18</i></li>
+          <li>French toast<i>$16.50</i></li>
+          <li>Coconut chia bowl<i>$16.50</i></li>
+          <li>Acai bowl<i>$18.50</i></li>
+        </ul>
+        <p class="note">Sides include avocado, bacon, egg, hash brown, halloumi and smoked salmon.</p>
+      </div>
+      <div style="display:grid;gap:40px;align-content:start">
+        <div class="menu thai">
+          <h3>Thai nights <span class="tag">Thu to Sat</span></h3>
+          <ul class="plain">
+            <li>Mixed entree platter</li>
+            <li>Chicken satay</li>
+            <li>Spring rolls, curry puffs and money bags</li>
+            <li>Roti</li>
+            <li>Thai curries</li>
+            <li>Stir fries and noodles</li>
+            <li>Mango with sticky rice</li>
+          </ul>
+        </div>
+        <div class="menu">
+          <h3>Drinks</h3>
+          <ul class="plain">
+            <li>Specialty coffee and flat whites</li>
+            <li>Iced matcha and matcha lattes</li>
+            <li>Handcrafted cold drinks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">Prices in this preview come from a photo of the menu and will be confirmed before the site goes live.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap rate">
+    <div>
+      <div class="score" aria-hidden="true">4.9</div>
+      <p style="font-weight:700;margin-top:10px">4.9 stars from 64 Google reviews.</p>
+    </div>
+    <div>
+      <div class="head"><h2>Why locals rate it.</h2><p class="lede">The same things keep coming up in the reviews.</p></div>
+      <ul class="themes">
+        <li>Friendly staff</li>
+        <li>Specialty coffee</li>
+        <li>Tasty bagels</li>
+        <li>Iced matcha</li>
+        <li>Nice vibes</li>
+        <li>Live music and sweets</li>
+        <li>Big tables and wifi</li>
+        <li>Footpath seating</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>See what's on the pass.</h2>
+      <p class="lede">New plates, specials and Thai nights go up on Instagram first.</p>
+    </div>
+    <a class="btn" href="https://www.instagram.com/neighbourhoods_cafe/" target="_blank" rel="noopener">Follow @neighbourhoods_cafe</a>
+    <div class="shots">
+      <div><img alt="An iced matcha at Neighbourhoods" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7YfCQo9Fkj8Ad2fqgXf2BJ6zHQWVC6zRgTWa0CMaelHT_zmXpbo-eXT2nEOgNpLxMW1qrodO29U5QMI21vuHeC_YL-KJSeQM34x08QrUgoW9pGmfnNXP6o9V-RLW2DYgXEECjOILIMM-Sx=w1600-h1600-k-no" onerror="this.parentNode.remove()"></div>
+      <div><img alt="Inside Neighbourhoods, with timber communal tables, globe pendant lights and plants" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7L1vEm79DIxtpNqVdr_eWPTRhejPRgUGEh1ZJQtI4uNgyIeshCYa1TCLBnia5fQHlTsiYPSMnIqYvy8iHmYomGAT0euQrTehaUjfzOPxOuKPcyCRBHT3oFFig-B9qvuHQKKa36hJnJ4Wqs=w1600-h1600-k-no" onerror="this.parentNode.remove()"></div>
+      <div><img alt="The coffee counter at Neighbourhoods" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4T53wzUQ6TKrKmDTenXlAmbOKC0d0VcbSWDqNN7H-DKnCRFP-s6kjKEp4heb-y3QVklaLgxkjV9LG1rBi70iWOSoYYah3YWIAD-Q8B_OViAjXtNS-xLvJLvbL4uwfbi2QLvx4VS9icYZB2=w1600-h1600-k-no" onerror="this.parentNode.remove()"></div>
+      <div><img alt="Brunch plates at Neighbourhoods" loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5I3mQM32DL1VCleoZGf1NYGQkd_sVX0MERnbj--vdjlO7agcN8lK_BaOP43ugPPDRrthS-rCMxyUrgeDmkWxx4T3qwJQQUOwc3ZXIpw3cwuE69DQgVxrB5cEBTriHQEfbL2wmOib-CoYOQ=w1600-h1600-k-no" onerror="this.parentNode.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="head"><h2>Come by.</h2></div>
+      <a class="big" href="https://www.google.com/maps/search/?api=1&query=Neighbourhoods+Cafe+512+King+St+Newtown+NSW+2042" target="_blank" rel="noopener">512 King St,<br>Newtown NSW 2042</a>
+      <a class="big" style="margin-top:14px" href="tel:+61404858826">0404 858 826</a>
+      <div class="btns" style="margin-top:22px">
+        <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=Neighbourhoods+Cafe+512+King+St+Newtown+NSW+2042" target="_blank" rel="noopener">Open in Maps</a>
+      </div>
+    </div>
+    <div>
+      <table class="hours">
+        <tbody>
+          <tr data-d="1"><td>Monday</td><td>6am to 3pm</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>6am to 3pm</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>6am to 3pm</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>6am to 9:30pm</td></tr>
+          <tr data-d="5"><td>Friday</td><td>6am to 10pm</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>6:30am to 10pm</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>7am to 4pm</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Thai dinner runs Thursday to Saturday from about 3:30pm. Hours in this preview are from Google and will be confirmed with the owner.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Neighbourhoods Cafe and Restaurant, 512 King St, Newtown</span>
+    <span>Preview built by <a href="https://henrys-websites.vercel.app">Henry's Websites</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var HOURS = {0:"7am to 4pm",1:"6am to 3pm",2:"6am to 3pm",3:"6am to 3pm",4:"6am to 9:30pm",5:"6am to 10pm",6:"6:30am to 10pm"};
+  var DAY_LINE = "Newtown's new neighbour. Specialty coffee, matcha and fusion brunch by day. Thai dinner Thursday to Saturday nights.";
+  var NIGHT_LINE = "Newtown's new neighbour. Thai dinner Thursday to Saturday, from about 3:30pm. Coffee and brunch from early every morning.";
+
+  // Sydney time, whatever the visitor's own clock says
+  var day = new Date().getDay(), mins = 0;
+  try{
+    var parts = new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var get = function(t){ for(var i=0;i<parts.length;i++) if(parts[i].type===t) return parts[i].value; return ""; };
+    day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+    mins = (parseInt(get("hour"),10)%24)*60 + parseInt(get("minute"),10);
+  }catch(e){}
+
+  document.getElementById("todayHours").textContent = HOURS[day] || "";
+  var row = document.querySelector('.hours tr[data-d="'+day+'"]'); if(row) row.className = "today";
+
+  function setMood(m){
+    root.setAttribute("data-mood", m);
+    var b = document.querySelectorAll(".mood button");
+    for(var i=0;i<b.length;i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-set")===m ? "true" : "false");
+    document.getElementById("heroLine").textContent = m==="night" ? NIGHT_LINE : DAY_LINE;
+  }
+  // Opens in night mood only when a Thai night is actually on
+  setMood((day>=4 && day<=6 && mins>=930) ? "night" : "day");
+
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-set]") : null; if(!t) return;
+    var m = t.getAttribute("data-set"); setMood(m);
+    if(t.className.indexOf("side")>=0){ var s = document.getElementById("signatures"); if(s) s.scrollIntoView(); }
+  });
+})();
+</script>
+</body>
+</html>
