@@ -75,16 +75,13 @@ section{padding-block:64px}
 
 /* In store */
 .store{background:var(--black);color:var(--cream)}
-.store .hung{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
-.store .hung > :first-child{grid-column:1/-1}
-@media(min-width:760px){.store .hung > :first-child{grid-column:auto}}
-@media(max-width:759px){.store .tall .slot{font-size:14px;padding:10px}}
-@media(min-width:760px){.store .hung{grid-template-columns:1.25fr .85fr .85fr;align-items:end}}
+.store .hung{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(min-width:760px){.store .hung{grid-template-columns:repeat(3,1fr);gap:26px}}
 .store .gilt{padding:5px}
 .store .gilt .band{padding:11px}
 .store .gilt .lip{padding:4px}
-.slot{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:18px;color:#6B6453;font-style:italic;font-size:15.5px;line-height:1.4}
-.tall .slot{aspect-ratio:3/4}
+.slot{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:12px;color:#6B6453;font-style:italic;font-size:14.5px;line-height:1.4;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .silver{background:linear-gradient(135deg,#3B3B3B,#D9D9D6 30%,#8C8C88 55%,#1F1F1F 80%,#BDBDB9)}
 .silver .band{background:repeating-linear-gradient(45deg,rgba(0,0,0,.3) 0 3px,transparent 3px 9px),linear-gradient(135deg,#1A1A1A,#5C5C5A 45%,#111)}
 .silver .lip{background:linear-gradient(315deg,#4A4A48,#E6E6E2 45%,#4A4A48)}
@@ -110,6 +107,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-betw
 footer a{color:var(--gold-hi)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script>function mpFallback(img){ var f=img.getAttribute('data-fb'); if(f){ img.removeAttribute('data-fb'); img.src=f; } else if(img.parentNode){ img.parentNode.removeChild(img); } }</script>
 </head>
 <body>
 
@@ -170,9 +168,12 @@ footer a{color:var(--gold-hi)}
     <h2>In the shop.</h2>
     <p class="measure" style="margin-top:16px">Plenty to browse while you decide on a frame.</p>
     <div class="hung">
-      <div class="gilt"><div class="band"><div class="lip"><div class="mat slot">Photo of the shop goes here</div></div></div></div>
-      <div class="gilt tall"><div class="band"><div class="lip"><div class="mat slot">Photo of a gold frame corner goes here</div></div></div></div>
-      <div class="gilt silver tall"><div class="band"><div class="lip"><div class="mat slot">Photo of a silver and black frame goes here</div></div></div></div>
+      <div class="gilt "><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="Framed artwork and stacks of prints on display in the shop" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame20-768x768.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQO1KserN5CVx-oUYNkoqYaYKLJt1vc-Mbdgemg6lcG82bECENhfVmUMMZag4lnxIphATElCIeLbutMQLVYZu8gAIGWF?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQW-yG1lsv3exL0hNko02OR9IcMJG7zoTT9N3gG-IRf2XA&amp;oe=6B2BB695" onerror="mpFallback(this)"></div></div></div></div>
+      <div class="gilt "><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="Framed artwork and prints in the shop" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame1-768x768.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQMXoWdOwAC4fwiyYyUG80tPzKpnQIwa3D_fbI9xwrVDGA9kFu2SziLdGyD2QatV4cL3OdAbePREtxonisGK60HT-_jF?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQXPOJx9Tq2G6orudKOrDlAIzijCqFiAGnhXJXSQYXFFoA&amp;oe=6B2BAE63" onerror="mpFallback(this)"></div></div></div></div>
+      <div class="gilt silver"><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="A wall of framed artworks in the shop" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame19-768x768.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQM_q9_3EVKSuZuCkrwtlw8oURf4grozRDNiVTS_hr515dOql-UX5YDHsSQEQfl445n9CzPtAX2XrzvJqu-rir7d_SFn?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQWsit_SelWXo3kJ9wZBSTvQV3w8Bt4MYbuwIG82_OeCVw&amp;oe=6B2B8FA9" onerror="mpFallback(this)"></div></div></div></div>
+      <div class="gilt "><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="Landscapes and abstracts in ornate gold and dark wood frames" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame21.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQOPsmUGBg_JF2tNbzNKJy-1HZuK6mOi_OEGd78mtQiP3A0gC0-SIc0bk2N84Qh2yRHpuY6jT0Nvm6ooGSHB7YRC4HCG?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQVqZE_rhG-Reui4v015TkeIqfy65Qfms0hTpDQBM6OIpw&amp;oe=6B2B8F1D" onerror="mpFallback(this)"></div></div></div></div>
+      <div class="gilt silver"><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="Framed paintings and prints on display" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame4-768x768.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQMSLlDt1HyCQuEHqEhnbElKc80vhf9WV2Htkdk1GHwEhyUd-RxL3ahloW88qY6NqfFyoEGN4qLefDdVZCiBLfcLPlHl?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQVttWbIYjZ3uoaIZ9_C4q2Vf3nhPGilpYB659mPr24VQQ&amp;oe=6B2B8EEA" onerror="mpFallback(this)"></div></div></div></div>
+      <div class="gilt "><div class="band"><div class="lip"><div class="mat slot"><span>Photo goes here</span><img alt="A wall of framed art prints, landscapes and posters" loading="lazy" referrerpolicy="no-referrer" src="https://masterpiecepictures.com.au/wp-content/uploads/2023/02/picture-frame6-600x600.jpg" data-fb="https://video.xx.fbcdn.net/o1/v/t2/f2/m343/AQP8PHyTpAHKVRFl969klvxG5Jcve85ZPRA_hG22H7G_pvjJd8zP_u50xf7vH6bZeQAh_XxeO6Yb9k9dOg-bw18THnt5?_nc_ht=video.xx.fbcdn.net&amp;_nc_sid=d0ad10&amp;ccb=9-4&amp;oh=00_AQUNW13J19QgWxeVnYRdXgHYMzpA2Xh2pRKxmDHYWS8pfQ&amp;oe=6B2B8D65" onerror="mpFallback(this)"></div></div></div></div>
     </div>
     <ul>
       <li>Racks and bins of framed and mounted prints</li>
