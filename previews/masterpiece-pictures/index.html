@@ -73,6 +73,31 @@ section{padding-block:64px}
 .confirm{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;font-weight:600;background:var(--poppy);color:#fff;padding:2px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .quote{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 
+/* Try a frame */
+.try{display:grid;gap:26px;margin-top:8px}
+@media(min-width:860px){.try{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.try .gilt{max-width:460px;width:100%;margin-inline:auto;transition:none}
+.try .art{aspect-ratio:4/5;position:relative;overflow:hidden;background:
+  radial-gradient(circle at 30% 34%,#7A1408 0 4%,transparent 4.5%),
+  radial-gradient(circle at 30% 34%,#D8371F 0 21%,transparent 22%),
+  radial-gradient(circle at 70% 26%,#5E1008 0 3%,transparent 3.5%),
+  radial-gradient(circle at 70% 26%,#F08A2C 0 15%,transparent 16%),
+  radial-gradient(circle at 62% 66%,#6B0F1B 0 4%,transparent 4.5%),
+  radial-gradient(circle at 62% 66%,#E8577A 0 24%,transparent 25%),
+  radial-gradient(circle at 22% 78%,#F2C230 0 12%,transparent 13%),
+  linear-gradient(172deg,#F3EAD3,#E7EBD9)}
+.try .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.try .mat{padding:9%}
+.wood{background:linear-gradient(135deg,#2A150A,#6B3D1E 30%,#3A1F0F 60%,#1C0D05 85%,#5A3318)}
+.wood .band{background:repeating-linear-gradient(92deg,rgba(0,0,0,.22) 0 2px,transparent 2px 7px),linear-gradient(135deg,#4A2A14,#7A4A26 45%,#2E180B)}
+.wood .lip{background:linear-gradient(315deg,#1C0D05,#8A5A30 45%,#1C0D05)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pick button,.pick label{font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:11px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.pick label{border-style:dashed}
+.pick label:focus-within{outline:3px solid var(--poppy);outline-offset:3px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+
 /* In store */
 .store{background:var(--black);color:var(--cream)}
 .store .hung{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
@@ -163,6 +188,29 @@ footer a{color:var(--gold-hi)}
   </div>
 </section>
 
+<hr class="rule">
+
+<section id="try">
+  <div class="wrap try">
+    <div>
+      <div class="gilt" id="tryFrame"><div class="band"><div class="lip"><div class="mat"><div class="art" id="tryArt" role="img" aria-label="A sample picture in the frame you chose"></div></div></div></div></div>
+    </div>
+    <div>
+      <h2>Try a frame.</h2>
+      <p class="measure" style="margin-top:16px">The same picture looks different in every frame. Tap one to see.</p>
+      <div class="pick" role="group" aria-label="Choose a frame style">
+        <button type="button" data-frame="" aria-pressed="true">Gold</button>
+        <button type="button" data-frame="silver" aria-pressed="false">Silver and black</button>
+        <button type="button" data-frame="wood" aria-pressed="false">Dark wood</button>
+      </div>
+      <div class="pick">
+        <label>Try it with your own photo<input type="file" accept="image/*" id="tryFile"></label>
+      </div>
+      <p class="note">Your photo stays on your phone. This is only a taste. Bring the real thing in and we'll match it to a real moulding.</p>
+    </div>
+  </div>
+</section>
+
 <section class="store">
   <div class="wrap">
     <h2>In the shop.</h2>
@@ -228,6 +276,22 @@ footer a{color:var(--gold-hi)}
     var i = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(w); if(i>=0) day = i;
   }catch(e){}
   var row = document.querySelector('.hours tr[data-d="'+day+'"]'); if(row) row.className = "today";
+})();
+
+(function(){
+  var frame=document.getElementById("tryFrame"), art=document.getElementById("tryArt"), file=document.getElementById("tryFile");
+  if(!frame) return;
+  var btns=document.querySelectorAll("[data-frame]");
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",function(){
+    frame.className="gilt"+(this.getAttribute("data-frame")?" "+this.getAttribute("data-frame"):"");
+    for(var j=0;j<btns.length;j++) btns[j].setAttribute("aria-pressed", btns[j]===this ? "true":"false");
+  });
+  var last="";
+  file.addEventListener("change",function(){
+    var f=file.files&&file.files[0]; if(!f||f.type.indexOf("image/")!==0) return;
+    if(last) URL.revokeObjectURL(last); last=URL.createObjectURL(f);
+    art.innerHTML=""; var im=new Image(); im.alt="Your photo in the frame"; im.src=last; art.appendChild(im);
+  });
 })();
 </script>
 </body>
